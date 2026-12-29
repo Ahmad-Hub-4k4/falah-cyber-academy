@@ -1,0 +1,11 @@
+# Upload nothing except the website itself.
+/*
+!/index.html
+!/404.html
+!/favicon.svg
+!/css
+!/fonts
+!/js
+!/lib
+!/run
+!/img

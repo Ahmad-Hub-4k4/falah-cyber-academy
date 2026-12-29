@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Falah Cyber Academy</title>
+    <meta
+      name="description"
+      content="Learn cybersecurity, networking and AI from zero: short daily lessons, safe practice in the page and one project a week. Free."
+    />
+    <meta property="og:title" content="Falah Cyber Academy" />
+    <meta property="og:description" content="Learn cybersecurity from zero, one small step a day. Free." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <!-- The liquid look of the glass buttons -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="liquid" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b" />
+        <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" result="g" />
+        <feGaussianBlur in="g" stdDeviation="3.5" result="h" />
+        <feSpecularLighting
+          in="h"
+          surfaceScale="5"
+          specularConstant="0.85"
+          specularExponent="20"
+          lighting-color="#d5e4ff"
+          result="s"
+        >
+          <feDistantLight azimuth="255" elevation="46" />
+        </feSpecularLighting>
+        <feComposite in="s" in2="g" operator="in" result="s2" />
+        <feMerge>
+          <feMergeNode in="g" />
+          <feMergeNode in="s2" />
+        </feMerge>
+      </filter>
+    </svg>
+    <header>
+      <div class="w">
+        <a class="brand" href="#today"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z" fill="currentColor" />
+            <path
+              d="m8.5 12 2.5 2.5 4.7-5"
+              fill="none"
+              stroke="var(--logo-tick, #fff)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Falah Cyber Academy</a
+        >
+        <nav id="nav" aria-label="Pages"></nav>
+        <button id="theme" aria-label="Switch between light and dark" title="Light or dark">
+          <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg
+          ><svg
+            class="sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"
+            />
+          </svg>
+        </button>
+        <a id="xp" href="#progress"></a><a id="who" href="#sign-in"><i></i><span>Sign in</span></a>
+      </div>
+    </header>
+    <main class="w" id="app">
+      <h1>Falah Cyber Academy</h1>
+      <p class="mut">Loading the lessons.</p>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="cols4">
+          <div>
+            <div class="brand">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z" fill="#cf3a22" />
+                <path
+                  d="m8.5 12 2.5 2.5 4.7-5"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >Falah Cyber Academy
+            </div>
+            <p>A free course in cybersecurity, from zero, in simple English.</p>
+            <div class="social"></div>
+          </div>
+          <div>
+            <h3>Learn</h3>
+            <ul>
+              <li><a href="#week-1-mon">Start week 1</a></li>
+              <li><a href="#roadmap">Roadmap</a></li>
+              <li><a href="#courses">Eight courses</a></li>
+              <li><a href="#practice">Practice</a></li>
+              <li><a href="#home">Home</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Account</h3>
+            <ul>
+              <li><a href="#sign-up">Create account</a></li>
+              <li><a href="#sign-in">Sign in</a></li>
+              <li><a href="#progress">My progress</a></li>
+              <li><a href="#privacy">How your data is used</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a id="book" href="#home">Book a meeting</a></li>
+              <li><a id="ownsite" href="#" target="_blank" rel="noopener">Falah Solutions</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="low">
+          <span>&copy; <span id="year">2026</span> Falah Cyber Academy, made by Waqas Ahmad</span
+          ><span
+            >Attack only practice labs and your own copies. Never test another website, network or
+            person.</span
+          >
+        </div>
+      </div>
+    </footer>
+    <div id="aim" aria-hidden="true"><i></i></div>
+    <div id="line" aria-hidden="true"></div>
+    <div id="msg" aria-live="polite"></div>
+
+    <!-- The order matters: data first, then helpers, then pages, main.js last. -->
+    <script src="js/data/weeks.js"></script>
+    <script src="js/data/lessons.js"></script>
+    <script src="js/data/lessons-9-13.js"></script>
+    <script src="js/data/lessons-19-23.js"></script>
+    <script src="js/data/lessons-24-28.js"></script>
+    <script src="js/data/bosses.js"></script>
+    <script src="js/data/globe.js"></script>
+    <script src="js/data/courses.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="lib/supabase/supabase.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/helpers.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/race.js"></script>
+    <script src="js/owner.js"></script>
+    <script src="js/challenges.js"></script>
+    <script src="js/messages.js"></script>
+    <script src="js/captcha.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
