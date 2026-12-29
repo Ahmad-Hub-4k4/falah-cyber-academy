@@ -359,7 +359,6 @@ function draw() {
   app.innerHTML = V[r.p](r.a);
   mount(r, old);
   FX.after(r.p);
-  capMount();
   chip();
   if (k) app.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
 }

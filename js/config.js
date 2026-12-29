@@ -5,8 +5,6 @@ const CONFIG = {
   name: 'Falah Cyber Academy',
   url: 'https://jtwrbrwrgqdqyzzgoair.supabase.co',
   key: 'sb_publishable_swmduaThumQXLCGPHFKqWw_A-2aAIrD',
-  /* The public key of the check against bots (Cloudflare Turnstile). Empty means no check. */
-  captcha: '',
   /* Contact and links. They show on the home page and in the footer. An empty text hides a link. */
   owner: {
     name: 'Waqas Ahmad',

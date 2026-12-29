@@ -16,7 +16,6 @@ const AUTHMSG = {
   over_email_send_rate_limit: 'Too many emails were sent. Try again in one hour.',
   over_request_rate_limit: 'Too many tries. Wait a few minutes.',
   signup_disabled: 'New accounts are closed at the moment.',
-  captcha_failed: 'The check against robots did not work. Reload the page and try again.',
   otp_expired: 'This link is too old or was already used. Ask for a new one.',
 };
 const authText = (e) =>
@@ -45,7 +44,7 @@ function formPage(k) {
   return `<div class="gate"><h1>${h}</h1>${p ? `<p class="mut">${p}</p>` : ''}<form class="pan stack" data-form="${k}" novalidate>
  ${k == 'new-password' ? '' : `<label>Email<input name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></label>`}
  ${pw ? `<label>Password<input name="password" type="password" autocomplete="${fresh ? 'new-password' : 'current-password'}" required></label>${fresh ? `<p class="mut hint">${PWHELP}</p>` : ''}<label class="row see"><input type="checkbox" data-see>Show the password</label>` : ''}
- ${k == 'new-password' ? '' : '<div id="cap"></div>'}<button class="go wide" type="submit">${b}</button><p class="note" role="alert"></p>
+ <button class="go wide" type="submit">${b}</button><p class="note" role="alert"></p>
  ${k == 'sign-up' ? `<p class="mut hint">We store your email, your progress and the notes you write. <a href="#privacy">How your data is used</a></p>` : ''}</form>
  <p>${k == 'sign-up' ? 'Already have an account? <a href="#sign-in">Sign in</a>' : k == 'sign-in' ? 'New here? <a href="#sign-up">Create a free account</a><br><a href="#forgot">Forgot your password?</a>' : '<a href="#sign-in">Back to sign in</a>'}</p></div>`;
 }
@@ -61,11 +60,9 @@ document.addEventListener('submit', async (e) => {
     out = f.querySelector('.note'),
     b = f.querySelector('[type=submit]'),
     email = (v.email || '').trim();
-  let captchaUsed = false;
   const tell = (t) => {
     out.textContent = t;
     b.disabled = false;
-    if (captchaUsed) capReset();
   };
   if ('email' in v && !/^\S+@\S+\.\S+$/.test(email))
     return tell('Write your email address, for example name@example.com.');
@@ -75,14 +72,12 @@ document.addEventListener('submit', async (e) => {
   if (!sb) return tell('No connection to the academy. Check your internet and reload the page.');
   b.disabled = true;
   out.textContent = 'One moment…';
-  const captchaToken = k == 'new-password' ? undefined : await capToken();
-  captchaUsed = true;
   try {
     if (k == 'sign-up') {
       const { data, error } = await sb.auth.signUp({
         email,
         password: v.password,
-        options: { emailRedirectTo: HOME, captchaToken },
+        options: { emailRedirectTo: HOME },
       });
       if (error) return tell(authText(error));
       if (!data.session)
@@ -96,12 +91,11 @@ document.addEventListener('submit', async (e) => {
       const { error } = await sb.auth.signInWithPassword({
         email,
         password: v.password,
-        options: { captchaToken },
       });
       if (error) return tell(authText(error));
     }
     if (k == 'forgot') {
-      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: HOME, captchaToken });
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: HOME });
       if (error) return tell(authText(error));
       app.innerHTML = doneBox(
         'Look in your inbox',

@@ -87,7 +87,6 @@ The reminder is a repeating entry in the student's own calendar. The website sen
 
 ## Safety and the owner's email
 
-- `js/captcha.js`: Cloudflare Turnstile on the forms. It protects only when CAPTCHA is also switched on in Supabase with the secret key.
 - `supabase/migrations/20261226120000_courses_and_safety.sql`: finish times come from the server, a limit for stored text, no deleting of single rows.
 - `supabase/migrations/20261226130000_owner_report.sql`: writes down sign-ins. The page `#owner` shows the list, only to accounts in the table `private.owners`.
 - `supabase/functions/owner-mail`: every ten minutes, if somebody signed in, one email to the owner with the list. It needs the secret `GMAIL_APP_PASSWORD` in Supabase. Never write it into a file.
