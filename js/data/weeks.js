@@ -1,5 +1,5 @@
-/* The 28 weeks. PARTS is a list of five parts: { t: title, i: intro, w: weeks }.
-   A week: { n: number, t: title, g: goal,
+/* The 28 units. PARTS is a list of five parts: { t: title, i: intro, w: weeks }.
+   A unit: { n: number, t: title, g: goal,
      d: five days, each [title, short idea, learn link, task],
      lab: lab text,
      p: project { t: title, b: what to build, d: finish line, h: hint },
@@ -9,7 +9,7 @@
 const PARTS = [
   {
     t: 'Foundations',
-    i: 'Learn how computers, networks and code work. Every later week uses this.',
+    i: 'Learn how computers, networks and code work. Every later unit uses this.',
     w: [
       {
         n: 1,
@@ -792,7 +792,7 @@ const PARTS = [
           t: 'SafeNotes 3: the ten-word check',
           b: 'Write a table with ten rows: API key, .env, auth, RLS, HTTPS, rate limit, CORS, SQL injection, 2FA, backups.',
           d: 'Every row says yes, no or later, with proof beside each yes. gitleaks finds nothing.',
-          h: '“Later” is an honest answer. HTTPS arrives in week 13.',
+          h: '“Later” is an honest answer. HTTPS arrives in unit 13.',
         },
         r: {
           t: 'The backup that never worked',
@@ -1142,7 +1142,7 @@ const PARTS = [
             'Credential stuffing',
             'The attacker uses real passwords leaked from another site. It works because people reuse them.',
             'Credential stuffing: [OWASP guide](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html)',
-            'Refuse breached passwords at sign-up, using your week 6 code.',
+            'Refuse breached passwords at sign-up, using your unit 6 code.',
           ],
           [
             'Limit or lock?',
@@ -1465,7 +1465,7 @@ const PARTS = [
             'Write three questions that would reveal a login attack.',
           ],
         ],
-        lab: 'Repeat your week 16 attack on local SafeNotes. Upload the new log and find it.',
+        lab: 'Repeat your unit 16 attack on local SafeNotes. Upload the new log and find it.',
         p: {
           t: 'SafeNotes watch',
           b: 'Five saved queries and one small dashboard for your app.',

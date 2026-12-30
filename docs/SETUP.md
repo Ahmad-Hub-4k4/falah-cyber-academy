@@ -1,6 +1,6 @@
 # Falah Cyber Academy
 
-A free academy for cybersecurity, networking and AI: 28 weeks of daily lessons, labs, Sunday projects, real-world problems and boss cases. Things unlock one by one. Students can make an account and go on with any device.
+A free academy for cybersecurity, networking and AI: an 8+ week plan of 28 units with lessons, labs, projects, real-world problems and boss cases. Things unlock one by one. Students can make an account and go on with any device.
 
 Plain HTML, CSS and JavaScript, no build step. Login and saved progress: Supabase. Hosting: Cloudflare Workers static assets.
 
@@ -37,9 +37,9 @@ The email service that comes with Supabase sends only to members of your own tea
 | `css/home.css` | The home page for visitors |
 | `js/motion.js` | Everything that moves: the scanned street, liquid buttons, 3D wall, search, home page |
 | `js/config.js` | Name of the site, address and publishable key of Supabase |
-| `js/data/weeks.js` | The 28 weeks: days, labs, projects, real problems, quick checks |
-| `js/data/lessons.js` | The full lessons and challenges of weeks 1 to 8, and the explanation of the fields |
-| `js/data/lessons-9-13.js`, `lessons-19-23.js`, `lessons-24-28.js` | The full lessons of these weeks |
+| `js/data/weeks.js` | The 28 units: lessons, labs, projects, real problems, quick checks |
+| `js/data/lessons.js` | The full lessons and challenges of units 1 to 8, and the explanation of the fields |
+| `js/data/lessons-9-13.js`, `lessons-19-23.js`, `lessons-24-28.js` | The full lessons of these units |
 | `js/data/bosses.js` | The five boss cases |
 | `js/helpers.js` | Small functions, icons, names and links of items |
 | `js/storage.js` | Saves progress in the browser and in the account |
@@ -60,13 +60,13 @@ The email service that comes with Supabase sends only to members of your own tea
 ## Change something
 
 - Colours: the variables at the top of `css/style.css`, for example `--g`.
-- A lesson: find its key in the files `js/data/lessons*.js`. `w3d2` is week 3, day 2. The comment at the top explains every field.
+- A lesson: find its key in the files `js/data/lessons*.js`. `w3d2` is unit 3, lesson 2. The comment at the top explains every field.
 - Try it by double-clicking `index.html`, then run `deploy.bat`.
 
 ## Limits
 
-- Weeks 14 to 18 have a short idea, a link to a free official lab and a task for each day, but no full lesson.
-- Week 1 is open without an account. From week 2 a free account is needed.
+- Units 14 to 18 have a short idea, a link to a free official lab and a task for each lesson, but no full lesson.
+- Unit 1 is open without an account. From unit 2 a free account is needed.
 - The Python in the page is a small one: no files, no internet, no `json`.
 
 ## Your links, contact and booking
@@ -83,7 +83,7 @@ The reminder is a repeating entry in the student's own calendar. The website sen
 
 ## The eight courses
 
-`js/data/courses.js` holds the modules, topics, practice tasks, questions, projects and links; `js/courses.js` draws them. A module can name the weeks that teach it. A course opens when the test of the course before is passed (8 of 10).
+`js/data/courses.js` holds the modules, topics, practice tasks, questions, projects and links; `js/courses.js` draws them. A module can name the units that teach it. A course opens when the test of the course before is passed (8 of 10).
 
 ## Safety and the owner's email
 

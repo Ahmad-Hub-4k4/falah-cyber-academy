@@ -3,7 +3,7 @@ const free = () => !!R('set').open;
 const pw = (p) => PARTS[p].w.map((w) => w.n),
   bossOpen = (b) => free() || R('b' + b).s == 2 || pw(b - 1).every((n) => DS.every((k) => ok('w' + n + k)));
 const gate = (p) => p < 1 || (R('b' + p).s == 2 && pw(p - 1).every((n) => ok('w' + n + 'p')));
-const ACC = 'Create a free account to go on after week 1. Your progress comes with you.';
+const ACC = 'Create a free account to go on after unit 1. Your progress comes with you.';
 function why(id) {
   return locked(id) || (!USER && !ok(id) && pid(id).n > 1 ? ACC : '');
 }
@@ -22,7 +22,7 @@ function locked(id) {
   if (k == 'q')
     return R('w' + n + 'k').s || DS.every((x) => ok('w' + n + x))
       ? ''
-      : `Finish the five lessons of week ${n} first.`;
+      : `Finish the five lessons of unit ${n} first.`;
   return n == 1 || ok('w' + (n - 1) + k)
     ? ''
     : `Finish ${k == 'l' ? 'lab' : k == 'p' ? 'project' : 'problem'} ${n - 1} first.`;
@@ -142,7 +142,7 @@ const BADGE = [
     'p',
   ],
   ['Graduate', 'Finish one course', () => COURSES.some((_, j) => ok('c' + (j + 1) + 'p')), 'p'],
-  ['Pioneer', 'Finish all 28 weeks', () => WK.every((w) => full(w.n)), 'star'],
+  ['Pioneer', 'Finish all 28 units', () => WK.every((w) => full(w.n)), 'star'],
 ];
 const seed = (t) => {
     let h = 2166136261;

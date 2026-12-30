@@ -2077,7 +2077,7 @@ button.slide.done .goo i {
 }
 .plan a {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 24px;
+  grid-template-columns: 58px minmax(0, 1fr) 24px;
   gap: 8px;
   align-items: center;
   min-height: 47px;
@@ -2918,4 +2918,34 @@ body:not(.land) footer {
 body:not(.land) main,
 body:not(.land) #app {
   padding-bottom: 60px;
+}
+
+/* the 8-week plan on the roadmap */
+.w8 {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.w8 li {
+  display: grid;
+  grid-template-columns: 5.5rem 8.5rem 1fr;
+  gap: 2px 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line, rgb(128 128 128 / 0.25));
+}
+.w8 span {
+  color: var(--mut);
+}
+.w8 .now b {
+  color: #cf3a22;
+}
+@media (max-width: 640px) {
+  .w8 li {
+    grid-template-columns: auto 1fr;
+  }
+  .w8 span {
+    grid-column: 1 / -1;
+  }
 }

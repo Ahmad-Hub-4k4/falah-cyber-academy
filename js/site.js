@@ -26,28 +26,28 @@ V.home = () => {
     out = 'target="_blank" rel="noopener"';
   const steps = [
     [
-      'Open week 1',
+      'Open unit 1',
       'No account needed',
       'd',
-      'Press Start week 1. The first lesson opens at once. After week 1 you make a free account, and your progress comes with you.',
+      'Press Start unit 1. The first lesson opens at once. After unit 1 you make a free account, and your progress comes with you.',
     ],
     [
       'Do the lesson',
-      'Monday to Friday, about 45 minutes',
+      'Five in each unit, about 45 minutes each',
       'd',
       'Read a short idea, follow the steps with me, win a small challenge and answer one question. Then slide to finish, and the next lesson opens.',
     ],
     [
       'Do the lab',
-      'Saturday, about 1 hour',
+      'One in each unit, about 1 hour',
       'l',
       'Work in a free official practice lab or on your own laptop. Tick each step while you do it. Finish lab 1 and lab 2 opens.',
     ],
     [
       'Build the project',
-      'Sunday, about 2 to 3 hours',
+      'One in each unit, about 2 to 3 hours',
       'p',
-      'Build one small thing yourself, put it on GitHub, paste the link and write what you learned. After 28 weeks you have 28 projects to show.',
+      'Build one small thing yourself, put it on GitHub, paste the link and write what you learned. At the end you have 28 projects to show.',
     ],
     [
       'Solve a real problem',
@@ -57,16 +57,16 @@ V.home = () => {
     ],
     [
       'Check yourself',
-      'End of the week, about 10 minutes',
+      'End of the unit, about 10 minutes',
       'q',
-      'Three questions close the week. At the end of each part a boss case waits: six decisions and three hearts.',
+      'Three questions close the unit. At the end of each part a boss case waits: six decisions and three hearts.',
     ],
   ];
   return `<section id="h-hero"><div class="wrap">
     <div class="copy">
       <h1>Learn cybersecurity. Protect Pakistan.</h1>
-      <p class="lead">A free course from zero. One short lesson a day for 28 weeks, in simple English.</p>
-      <div class="acts"><a class="main" href="#week-1-mon">Start week 1</a><a class="soft" href="#sign-up">Create account</a></div>
+      <p class="lead">A free course from zero, in simple English. Short lessons, 8+ weeks, at your own speed.</p>
+      <div class="acts"><a class="main" href="#unit-1-lesson-1">Start unit 1</a><a class="soft" href="#sign-up">Create account</a></div>
     </div>
     <div style="position:relative">${FX.globe()}
       <div class="score" aria-live="polite"><div class="top"><span>Example scan</span><b></b></div><div class="num"><span>82</span><small>risk of 100</small></div><div class="meter"><i></i></div><p></p><button class="main">Fix all</button></div>
@@ -75,7 +75,7 @@ V.home = () => {
   <section id="h-about"><div class="wrap"><div class="l2">
     <div data-rise><h2>What Falah Cyber Academy gives you</h2><p class="big">A complete path into cybersecurity for people who start with nothing. You learn how computers, networks and websites work, you build one real app, you see how it is attacked, and then you learn to defend it, in the cloud and with AI too.</p></div>
     <div class="offer" data-rise>
-      <div>${ic('d')}<h3>What we provide</h3><p>A daily plan for 28 weeks and <a href="#courses">eight courses by subject</a>. Lessons, a terminal, Python and SQL that run inside the page, labs, Sunday projects, real problems, boss cases, and a record of your progress. All free.</p></div>
+      <div>${ic('d')}<h3>What we provide</h3><p>An 8+ week plan and <a href="#courses">eight courses by subject</a>. Lessons, a terminal, Python and SQL that run inside the page, labs, projects, real problems, boss cases, and a record of your progress. All free.</p></div>
       <div>${ic('star')}<h3>What the scope is</h3><p>The base for a security operations centre (SOC), secure web development, cloud security, security testing and safe use of AI. We do not promise a job and we give no certificate. Your proof is your projects.</p></div>
       <div>${ic('t')}<h3>How you learn</h3><p>By doing. You read a little, type it yourself, and get an answer at once. One step opens the next, so you always know what to do today.</p></div>
     </div></div>
@@ -104,22 +104,22 @@ V.home = () => {
             const no = why('w' + n + k);
             return no
               ? `<li class="shut"><b>${n}</b><span>${esc(name(n))}</span>${ic('lock', 18)}</li>`
-              : `<li><a href="#week-${n}-${k == 'l' ? 'lab' : 'project'}"><b>${n}</b><span>${esc(name(n))}</span><em>${ok('w' + n + k) ? 'Done' : 'Open'}</em></a></li>`;
+              : `<li><a href="#unit-${n}-${k == 'l' ? 'lab' : 'project'}"><b>${n}</b><span>${esc(name(n))}</span><em>${ok('w' + n + k) ? 'Done' : 'Open'}</em></a></li>`;
           })
           .join('')}</ol><p>${28 - at - 3 > 0 ? `${28 - at - 3} more after these.` : ''}</p></div>`;
       })
       .join('')}</div></div></section>
 
   <section id="h-week"><div class="wrap l2">
-    <div data-rise><h2>One week at your study desk</h2>
-      <ol class="seven">${[...DAY, 'Sat', 'Sun'].map((d, i) => `<li class="${i < 2 ? 'ok' : ''}"><button><em>${d}</em><b>${esc(i < 5 ? WK[2].d[i][0] : i == 5 ? 'Lab: Linux files' : 'Project: ' + WK[2].p.t)}</b><i></i></button></li>`).join('')}</ol></div>
+    <div data-rise><h2>One unit at your study desk</h2>
+      <ol class="seven">${[1, 2, 3, 4, 5, 'Lab', 'Project'].map((d, i) => `<li class="${i < 2 ? 'ok' : ''}"><button><em>${d}</em><b>${esc(i < 5 ? WK[2].d[i][0] : i == 5 ? 'Linux files' : WK[2].p.t)}</b><i></i></button></li>`).join('')}</ol></div>
     <figure class="photo" data-rise><div class="desk"><img src="img/study.webp" alt="A study desk at night: a screen with security alerts, a network map, a laptop with commands, a notebook, books and a lock" width="1360" height="1020" loading="lazy"><div class="lap" aria-hidden="true"></div><i class="spot" aria-hidden="true"></i></div><figcaption class="tell"></figcaption></figure>
   </div></section>
 
   <section id="h-map"><div class="metro"><div class="route">
-    <div class="txt"><h2>28 stops from zero to cybersecurity</h2><p>One stop is one week. Get on at stop 1 and travel at your own speed. Each finished lesson opens the next one. It is free.</p><a class="b1" href="#week-1-mon">Get on at stop 1</a><a class="b2" href="#sign-up">Create account</a></div>
+    <div class="txt"><h2>28 stops from zero to cybersecurity</h2><p>One stop is one short unit, and the whole line takes 8+ weeks. Get on at stop 1 and travel at your own speed. Each finished lesson opens the next one. It is free.</p><a class="b1" href="#unit-1-lesson-1">Get on at stop 1</a><a class="b2" href="#sign-up">Create account</a></div>
     ${FX.metro()}</div>
-    <div class="strip"><div><b>Mon to Fri</b><span>One lesson and one challenge</span><b>Sunday</b><span>One project that you build yourself</span><b>Saturday</b><span>One lab</span><b>Any day</b><span>One person with a real problem</span></div></div></div></section>
+    <div class="strip"><div><b>Lessons</b><span>Five in each unit, with a challenge</span><b>Project</b><span>One that you build yourself</span><b>Lab</b><span>One in each unit</span><b>Real problem</b><span>One person who needs your help</span></div></div></div></section>
 
   <section id="h-me"><div class="wrap l2">
     <div class="txt" data-rise><h2>Who made this academy</h2>
@@ -143,12 +143,13 @@ V.home = () => {
 
   <section id="h-know"><div class="wrap l2"><h2 data-rise>Good to know before you start</h2><div data-rise>
  <details open><summary>Does it cost anything?</summary><p>No. The whole course is free.</p></details>
- <details><summary>Do I need an account?</summary><p>Not for week 1. From week 2 a free account keeps your progress on every device.</p></details>
- <details><summary>How much time do I need?</summary><p>Plan about one hour a day. You can go slower, nothing runs out.</p></details>
+ <details><summary>Do I need an account?</summary><p>Not for unit 1. From unit 2 a free account keeps your progress on every device.</p></details>
+ <details><summary>How much time do I need?</summary><p>8 weeks or more. To finish in 8 weeks, plan about 2 hours a day for the lessons, or about 4 hours a day with every lab, project and real problem. With less time it takes longer, and nothing runs out.</p></details>
  <details><summary>Do I need to know coding?</summary><p>No. Python, SQL and JavaScript are taught from the first line, and you write them inside the page.</p></details>
- <details><summary>Is every week a full lesson?</summary><p>23 weeks have full lessons with a challenge in each. In weeks 14 to 18 you learn the attacks in free official labs, with a short idea and a task for each day.</p></details>
+ <details><summary>Does every unit have full lessons?</summary><p>23 units have full lessons with a challenge in each. In units 14 to 18 you learn the attacks in free official labs, with a short idea and a task for each lesson.</p></details>
  <details><summary>Do I get a certificate?</summary><p>No. Your proof is your projects.</p></details>
  <details><summary>What do I practise on?</summary><p>Only on practice labs and your own copies, never on other people. That is a rule in every lab.</p></details>
+ <details><summary>What comes next?</summary><p>We plan visual 3D animations that show how networks work and how cyber attacks happen, step by step, so you can see how to stop them. They are not ready yet.</p></details>
  </div></div></section>`;
 };
 /* the footer is the same on every page */

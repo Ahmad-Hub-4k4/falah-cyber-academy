@@ -504,7 +504,7 @@ body.land header #who {
 .seven button {
   width: 100%;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) 26px;
+  grid-template-columns: 66px minmax(0, 1fr) 26px;
   gap: 10px;
   align-items: center;
   text-align: start;

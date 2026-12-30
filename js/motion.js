@@ -283,7 +283,7 @@ const FX = (() => {
       n: 'QR sticker over the real one',
       flip: 0,
       m: 1,
-      s: 'Read the address before you open it. In week 1 you learn how to read one.',
+      s: 'Read the address before you open it. In unit 1 you learn how to read one.',
     },
     {
       x: 63.7,
@@ -292,7 +292,7 @@ const FX = (() => {
       n: 'Fake email to an office',
       flip: 0,
       m: 1,
-      s: 'Check the sender, and do not open the link in a hurry. You study phishing in week 16.',
+      s: 'Check the sender, and do not open the link in a hurry. You study phishing in unit 16.',
     },
     {
       x: 57.3,
@@ -301,7 +301,7 @@ const FX = (() => {
       n: 'Open Wi-Fi, no HTTPS',
       flip: 1,
       m: 0,
-      s: 'Without HTTPS others can read what you send. In week 1 you see it with your own message.',
+      s: 'Without HTTPS others can read what you send. In unit 1 you see it with your own message.',
     },
     {
       x: 57.6,
@@ -310,7 +310,7 @@ const FX = (() => {
       n: 'Same password everywhere',
       flip: 0,
       m: 1,
-      s: 'One stolen password opens every account. Week 10 shows how sites should store them, and why passkeys help.',
+      s: 'One stolen password opens every account. Unit 10 shows how sites should store them, and why passkeys help.',
     },
     {
       x: 36.1,
@@ -328,7 +328,7 @@ const FX = (() => {
       n: 'Shop till with an old system',
       flip: 0,
       m: 1,
-      s: 'Old software has known holes. In week 22 you learn what to repair first.',
+      s: 'Old software has known holes. In unit 22 you learn what to repair first.',
     },
     {
       x: 33.9,
@@ -337,7 +337,7 @@ const FX = (() => {
       n: '“Your bank” asks for the code',
       flip: 1,
       m: 1,
-      s: 'A bank never asks for the code. Hang up and call the number on your card. You study such tricks in week 16.',
+      s: 'A bank never asks for the code. Hang up and call the number on your card. You study such tricks in unit 16.',
     },
   ];
   const ARCS = [
@@ -562,7 +562,7 @@ const FX = (() => {
       const left = pins.filter((p) => !p.matches('.ok'));
       if (!left.length) return again();
       say.textContent =
-        'All seven are closed. In 28 weeks you learn to find them, explain them and repair them.';
+        'All seven are closed. In this course you learn to find them, explain them and repair them.';
       pinT = setInterval(
         () => {
           const p = left.shift();
@@ -588,7 +588,7 @@ const FX = (() => {
     }
   }
 
-  /* ---- the metro map of the 28 weeks ---- */
+  /* ---- the metro map of the 28 units ---- */
   const LINES = [
     'M590 84L1046 84Q1080 84 1104 108L1175.9 179.9Q1190 194 1190 214L1190 234',
     'M1190 234L1190 249Q1190 264 1179.4 274.6L1144 310Q1120 334 1086 334L820 334',
@@ -635,7 +635,7 @@ const FX = (() => {
   ];
   const COLOR = ['#0B5FE0', '#FF7A00', '#E0244E', '#00A06A', '#7B3FE4'];
   const ALLWAY = LINES.map((d, i) => (i ? d.replace('M', 'L') : d)).join('');
-  /* a week is open when its first lesson is open or something in it is already done */
+  /* a unit is open when its first lesson is open or something in it is already done */
   const shut = (n) => (open('w' + n + 'd1') || cnt(n) ? '' : why('w' + n + 'd1'));
   document.addEventListener('click', (e) => {
     const s = e.target.closest?.('.stop.shut');
@@ -644,17 +644,17 @@ const FX = (() => {
     s.classList.remove('no');
     void s.getBoundingClientRect();
     s.classList.add('no');
-    say(`Week ${s.dataset.week} is locked. ${shut(+s.dataset.week)}`);
+    say(`Unit ${s.dataset.week} is locked. ${shut(+s.dataset.week)}`);
   });
-  /* at = 0: the train travels the whole way. at = 1 to 28: it stops at that week. */
+  /* at = 0: the train travels the whole way. at = 1 to 28: it stops at that unit. */
   function metro(at = 0) {
     const w = (n) => WK[n - 1];
-    return `<svg viewBox="${at ? '565 18 660 590' : '0 0 1280 620'}" role="group" aria-label="Map of the 28 weeks">
+    return `<svg viewBox="${at ? '565 18 660 590' : '0 0 1280 620'}" role="group" aria-label="Map of the 28 units">
  <g class="lines">${LINES.map((d, i) => `<path d="${d}" pathLength="1" style="--i:${i}" fill="none" stroke="${COLOR[i]}" stroke-width="15" stroke-linecap="round"/>`).join('')}</g>
  ${STOPS.map(([x, y], i) => {
    const n = i + 1,
      no = shut(n);
-   return `<a href="#week-${n}" class="stop ${full(n) ? 'done' : ''} ${no ? 'shut' : ''}" style="--n:${i}" data-week="${n}" ${no ? 'aria-disabled="true"' : ''} aria-label="Week ${n}, ${esc(w(n).t)}${no ? ', locked' : ', open'}"><title>Week ${n}: ${esc(w(n).t)}${no ? ' (locked)' : ''}</title>${n == 1 && !full(1) ? `<circle class="call" cx="${x}" cy="${y}" r="16"/>` : ''}<circle cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y + 5.5}" text-anchor="middle">${n}</text>${no ? `<g class="pad" transform="translate(${x + 11} ${y - 13})"><circle r="9.5"/><path d="M-3.6 -.6h7.2v5h-7.2zM-2.2 -.6v-1.7a2.2 2.2 0 0 1 4.4 0v1.7"/></g>` : ''}</a>`;
+   return `<a href="#unit-${n}" class="stop ${full(n) ? 'done' : ''} ${no ? 'shut' : ''}" style="--n:${i}" data-week="${n}" ${no ? 'aria-disabled="true"' : ''} aria-label="Unit ${n}, ${esc(w(n).t)}${no ? ', locked' : ', open'}"><title>Unit ${n}: ${esc(w(n).t)}${no ? ' (locked)' : ''}</title>${n == 1 && !full(1) ? `<circle class="call" cx="${x}" cy="${y}" r="16"/>` : ''}<circle cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y + 5.5}" text-anchor="middle">${n}</text>${no ? `<g class="pad" transform="translate(${x + 11} ${y - 13})"><circle r="9.5"/><path d="M-3.6 -.6h7.2v5h-7.2zM-2.2 -.6v-1.7a2.2 2.2 0 0 1 4.4 0v1.7"/></g>` : ''}</a>`;
  }).join('')}
  ${SIGNS.map(([x, y, t], i) => `<g transform="translate(${x} ${y})"><rect width="${Math.round(t.length * 8.1 + 27)}" height="30" rx="4" fill="${COLOR[i]}"/><text x="13" y="21" font-size="16.5" style="font-weight:700" fill="#fff">${t}</text></g>`).join('')}
  <g class="train" pointer-events="none"><rect x="-26" y="-15" width="52" height="30" rx="9" fill="#FFD400" stroke-width="3.500"/><rect x="-16" y="-7" width="10" height="9" rx="2" fill="#10223F" stroke="none"/><rect x="-2" y="-7" width="10" height="9" rx="2" fill="#10223F" stroke="none"/></g></svg>`;
@@ -686,13 +686,13 @@ const FX = (() => {
     r.g.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`);
   }
 
-  /* ---- search weeks and lessons ---- */
-  const finder = `<div class="finder"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="wq" type="text" autocomplete="off" placeholder="Search a topic, like Linux" aria-label="Search the weeks and lessons"><div class="hits"></div></div></div>`;
+  /* ---- search units and lessons ---- */
+  const finder = `<div class="finder"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input id="wq" type="text" autocomplete="off" placeholder="Search a topic, like Linux" aria-label="Search the units and lessons"><div class="hits"></div></div></div>`;
   function startFinder() {
     const q = $('#wq'),
       hits = $('.finder .hits');
     const all = WK.flatMap((w) => [
-      [w.t, w.n, 'week-' + w.n],
+      [w.t, w.n, 'unit-' + w.n],
       ...w.d.map((d, i) => [d[0], w.n, slug(`w${w.n}d${i + 1}`)]),
     ]);
     q.oninput = () => {
@@ -712,7 +712,7 @@ const FX = (() => {
     };
   }
 
-  /* ---- the week on the study desk: place of the ring, words under the picture, words on the laptop ---- */
+  /* ---- one unit on the study desk: place of the ring, words under the picture, words on the laptop ---- */
   const DESK = [
     [66.3, 48.5, 27, 'Read the idea, then type your first commands in the terminal.', '$ pwd|/home/student'],
     [
@@ -999,12 +999,12 @@ const FX = (() => {
     );
   return { after, enter, globe, metro, finder, SLIDE, artOf };
 })();
-/* the week as a plan: five lessons, the lab, the project */
+/* the unit as a plan: five lessons, the lab, the project */
 const plan = (n) => {
   const nx = nextOf('d');
-  return `<div class="plan"><h2>Week ${n}: ${esc(wk(n).t)}</h2>${CORE.map((k, i) => {
+  return `<div class="plan"><h2>Unit ${n}: ${esc(wk(n).t)}</h2>${CORE.map((k, i) => {
     const id = 'w' + n + k,
-      d = [...DAY, 'Sat', 'Sun'][i],
+      d = i < 5 ? i + 1 : ['Lab', 'Project'][i - 5],
       done = st(id) == 2;
     return `<a href="#${slug(id)}" class="${done ? 'ok' : ''} ${id == nx ? 'now' : ''}" style="--i:${i}"><small>${d}</small>${esc(k == 'l' ? 'Lab ' + n : label(id))}<b>${done ? ic('q', 16) : ic(open(id) ? k[0] : 'lock', 17)}</b></a>`;
   }).join('')}</div>`;

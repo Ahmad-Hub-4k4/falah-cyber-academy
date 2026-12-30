@@ -14,6 +14,18 @@ const DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
   DL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 const WK = PARTS.flatMap((p, i) => p.w.map((w) => ({ ...w, part: i }))),
   wk = (n) => WK[n - 1];
+/* The timetable: 28 units in 8 weeks. Each entry is the first and the last unit of a week. */
+const PLAN = [
+    [1, 4],
+    [5, 8],
+    [9, 11],
+    [12, 14],
+    [15, 18],
+    [19, 21],
+    [22, 25],
+    [26, 28],
+  ],
+  planWeek = (n) => PLAN.findIndex(([a, b]) => n >= a && n <= b) + 1;
 const SK = [
   ['Networks', [1, 2]],
   ['Linux', [3, 4]],
@@ -49,11 +61,11 @@ const label = (id) => {
         ? w.p.t
         : k == 'r'
           ? w.r.t
-          : 'Quick check: week ' + n;
+          : 'Quick check: unit ' + n;
 };
 const slug = (id) => {
   const { n, k, i } = pid(id);
-  return `week-${n}-${k == 'd' ? DAY[i - 1].toLowerCase() : { l: 'lab', p: 'project', r: 'problem', q: 'check' }[k]}`;
+  return `unit-${n}-${k == 'd' ? 'lesson-' + i : { l: 'lab', p: 'project', r: 'problem', q: 'check' }[k]}`;
 };
 const IC = {
   d: '<path d="M4 5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM22 5h-6a3 3 0 0 0-3 3"/><path d="M22 5v12h-6a3 3 0 0 0-3 3"/>',

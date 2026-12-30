@@ -24,7 +24,7 @@ document.addEventListener('click', async (e) => {
   }
   if (a == 'know') {
     put(id, { s: 1 });
-    location.hash = id.replace(/w(\d+)k/, 'week-$1-check');
+    location.hash = id.replace(/w(\d+)k/, 'unit-$1-check');
   }
   if (a == 'cp') {
     clip(b.previousElementSibling.textContent, 'Copied.');
@@ -134,7 +134,7 @@ document.addEventListener('click', async (e) => {
       d = w.d[i - 1],
       c = (x) => x.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)');
     clip(
-      `Be my patient cybersecurity tutor. I am a beginner. Use simple English and explain hard words in Roman Urdu.\n\nWeek ${n}: ${w.t}\nTopic: ${d[0]}\nIdea: ${d[1]}\nMy task: ${c(d[3])}\n\n1. Explain the idea with one everyday example.\n2. Give me one small exercise that is legal and safe on my own computer.\n3. Ask me three questions, one at a time, and correct me.\nGive hints. Do not do my task for me.`,
+      `Be my patient cybersecurity tutor. I am a beginner. Use simple English and explain hard words in Roman Urdu.\n\nUnit ${n}: ${w.t}\nTopic: ${d[0]}\nIdea: ${d[1]}\nMy task: ${c(d[3])}\n\n1. Explain the idea with one everyday example.\n2. Give me one small exercise that is legal and safe on my own computer.\n3. Ask me three questions, one at a time, and correct me.\nGive hints. Do not do my task for me.`,
       'Help prompt copied. Paste it into Claude or ChatGPT.',
     );
   }

@@ -1,4 +1,4 @@
-/* Full lessons of weeks 19 to 23. The fields are explained at the top of lessons.js. */
+/* Full lessons of units 19 to 23. The fields are explained at the top of lessons.js. */
 Object.assign(LES, {
   w19d1: {
     i: [
@@ -474,7 +474,7 @@ Object.assign(LES, {
         '',
         'A school with one address for 300 people looks the same. Write this down.',
       ],
-      ['Decide: is this worth a rule?', '', 'If yes, week 21 shows you how.'],
+      ['Decide: is this worth a rule?', '', 'If yes, unit 21 shows you how.'],
     ],
     w: [
       'Hunting without a question. You scroll for hours and find nothing.',
@@ -1256,7 +1256,7 @@ Object.assign(LABS, {
     'Write three facts you could learn about a PC from the registry.',
   ],
   20: [
-    'Take the log from your own local practice in week 16.',
+    'Take the log from your own local practice in unit 16.',
     'Bring it into one format with UTC time and upload it.',
     'Write one query that shows the peak and one that shows the address.',
     'Save both queries with a sentence that says what normal looks like.',

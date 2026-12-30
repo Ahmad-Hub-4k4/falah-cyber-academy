@@ -1,5 +1,5 @@
-/* The eight courses: the whole map by subject. The 28 weeks are the daily plan through the most important parts.
-   A module: title, topics, idea, practice, questions [question, right, wrong, wrong], weeks of the academy that teach it. */
+/* The eight courses: the whole map by subject. The 28 units are the daily plan through the most important parts.
+   A module: title, topics, idea, practice, questions [question, right, wrong, wrong], units of the academy that teach it. */
 const NA = 'https://www.netacad.com/courses/';
 const COURSES = [
   {

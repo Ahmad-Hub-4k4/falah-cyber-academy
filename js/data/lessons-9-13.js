@@ -1,4 +1,4 @@
-/* Full lessons of weeks 9 to 13. The fields are explained at the top of lessons.js. */
+/* Full lessons of units 9 to 13. The fields are explained at the top of lessons.js. */
 Object.assign(LES, {
   w9d1: {
     i: [
@@ -211,7 +211,7 @@ Object.assign(LES, {
       y: 'Right. The last one looks safe, but Python fills it in before the database sees it.',
     },
     e: 'A form with empty boxes. Whatever you write in the box “name” stays a name, even if you write “burn this house down”. Without boxes, on a blank page, your sentence would become part of the letter.',
-    m: 'Joined strings are the cause of SQL injection, one of the oldest and most expensive holes on the web. In week 14 you will use it yourself in a lab.',
+    m: 'Joined strings are the cause of SQL injection, one of the oldest and most expensive holes on the web. In unit 14 you will use it yourself in a lab.',
     f: {
       n: ['API', 'Database'],
       s: [
@@ -1258,7 +1258,7 @@ Object.assign(LES, {
       y: 'Right. A password, a reset token and a card number are treasure for a thief.',
     },
     e: 'A visitor book at the gate: name, time, reason. The guard does not write down what is in your handbag, and never your PIN.',
-    m: 'In week 19 you become the reader. You will be thankful for every clear line, and angry about every line without a time.',
+    m: 'In unit 19 you become the reader. You will be thankful for every clear line, and angry about every line without a time.',
     k: [
       'Which line helps most after an attack?',
       '03:14Z login failed user=ali ip=203.0.113.9',

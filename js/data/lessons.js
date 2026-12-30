@@ -1,4 +1,4 @@
-/* The full lessons. A key such as w1d1 means week 1, day 1. The other weeks are in the files lessons-9-13.js and so on.
+/* The full lessons. A key such as w1d1 means unit 1, day 1. The other units are in the files lessons-9-13.js and so on.
    i: idea (paragraphs), e: everyday example, m: why it matters,
    f: moving picture { n: boxes, s: steps [from box, to box, text] } (may be left out),
    s: steps to do [text, code, what you see], g: challenge, w: common mistakes, r: remember,
@@ -1441,7 +1441,7 @@ const LES = {
       [
         'Ask who tries most.',
         "grep Failed auth.log | awk '{print $11}' | sort | uniq -c | sort -nr",
-        'You know this line from week 4.',
+        'You know this line from unit 4.',
       ],
       [
         'Ask if the attacker got in.',
@@ -1561,7 +1561,7 @@ const LES = {
   },
   w7d3: {
     i: [
-      '`COUNT(*)` counts rows. With `GROUP BY ip` you make one pile per address, and COUNT tells the size of each pile. This is `sort | uniq -c` from week 4 in another language.',
+      '`COUNT(*)` counts rows. With `GROUP BY ip` you make one pile per address, and COUNT tells the size of each pile. This is `sort | uniq -c` from unit 4 in another language.',
       '`WHERE` works before the piles are made, `HAVING` works after. So: WHERE ok = 0 takes only failures, HAVING COUNT(*) > 5 keeps only big piles.',
     ],
     e: 'You sort all votes into piles, one per candidate, and count each pile. WHERE throws away invalid votes before. HAVING shows only candidates with more than a hundred.',
@@ -1856,7 +1856,7 @@ const LES = {
       [
         'Look at a good example.',
         'Set-Cookie: session=8f2a; HttpOnly; Secure; SameSite=Lax',
-        'This is how your SafeNotes cookie will look in week 10.',
+        'This is how your SafeNotes cookie will look in unit 10.',
       ],
     ],
     g: {

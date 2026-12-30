@@ -33,10 +33,10 @@ const nextC = () => {
     if (id) return id;
   }
 };
-/* weeks of the daily plan that teach a module, and if they are finished */
+/* units of the plan that teach a module, and if they are finished */
 const taught = (m) => (m[5] || []).length > 0 && m[5].every((w) => DS.every((k) => ok('w' + w + k)));
 const weekLinks = (m) =>
-  (m[5] || []).map((w) => `<a class="btn" href="#week-${w}">Week ${w}: ${esc(wk(w).t)}</a>`).join('');
+  (m[5] || []).map((w) => `<a class="btn" href="#unit-${w}">Unit ${w}: ${esc(wk(w).t)}</a>`).join('');
 const CYCLE = [
   ['d', 'Learn', 'Read the idea, then one lesson from the list'],
   ['star', 'Understand', 'Look at an example or draw it yourself'],
@@ -51,7 +51,7 @@ const cbar = (n) =>
 
 V.courses = () => {
   const nx = nextC();
-  return `<h1>Eight courses, from the first computer to the cloud</h1><p style="max-width:68ch;margin:12px 0 0;font-size:17px">The 28 weeks are your daily plan. The courses are the whole map by subject: each one shows what to learn, in which order, where to learn it for free, and ends with a test and a project. Do one path first; what you learned in the weeks is marked here.</p>
+  return `<h1>Eight courses, from the first computer to the cloud</h1><p style="max-width:68ch;margin:12px 0 0;font-size:17px">The 8+ week plan is your daily path. The courses are the whole map by subject: each one shows what to learn, in which order, where to learn it for free, and ends with a test and a project. Do one path first; what you learned in the units is marked here.</p>
  ${nx ? `<div class="pan row" style="justify-content:space-between;margin-top:22px"><div><p class="mut">Course ${cid(nx).n}: ${esc(co(cid(nx).n).t)}</p><h2 style="margin-top:4px">${esc(clabel(nx))}</h2></div><a class="btn go" href="#${cslug(nx)}">${cdone(1) ? 'Go on' : 'Start course 1'}</a></div>` : ''}
  <section><h2>How every module works</h2>${cycle()}</section>
  <section><div class="crs">${COURSES.map((c, j) => {
@@ -70,7 +70,7 @@ V.course = (n) => {
     };
   return `<p class="mut"><a href="#courses">All courses</a></p><h1 style="margin:8px 0 10px">Course ${n}: ${esc(c.t)}</h1><p style="max-width:66ch;font-size:17px">${esc(c.o)}</p>${c.warn ? `<p class="cwarn">${ic('r', 26)}<span>${esc(c.warn)}</span></p>` : ''}
  <div style="max-width:520px;margin:20px 0 0">${cbar(n)}<p class="mut" style="margin-top:8px">${cdone(n)} of ${callOf(n).length} finished</p></div>
- <section><h2>What to learn, in this order</h2><div class="path top" style="margin-top:12px">${c.m.map((m, i) => row(`c${n}m${i + 1}`, `${i + 1}. ${m[0]}`, m[1].join(', ') + (taught(m) ? '. You learned this in the weeks' : ''), 'd')).join('')}${row(`c${n}q`, 'Course test', `10 questions, ${PASS} right answers to pass`, 'q')}${row(`c${n}p`, 'Final project: ' + c.p[0], 'You build it yourself', 'p')}</div></section>
+ <section><h2>What to learn, in this order</h2><div class="path top" style="margin-top:12px">${c.m.map((m, i) => row(`c${n}m${i + 1}`, `${i + 1}. ${m[0]}`, m[1].join(', ') + (taught(m) ? '. You learned this in the units' : ''), 'd')).join('')}${row(`c${n}q`, 'Course test', `10 questions, ${PASS} right answers to pass`, 'q')}${row(`c${n}p`, 'Final project: ' + c.p[0], 'You build it yourself', 'p')}</div></section>
  <section><h2>Where and how to learn it</h2><div class="two" style="margin-top:14px"><div class="pan"><h3>Free places to learn</h3><ul class="src">${c.learn.map(([t, u, x]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span>${esc(x)}</span></li>`).join('')}</ul></div><div class="pan"><h3>How to go through it</h3><ol class="howto">${c.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ol><h3 style="margin-top:20px">Tools</h3><p style="margin-top:6px">${esc(c.tools)}</p></div></div><p class="mut" style="margin-top:12px">These websites belong to others. Some of them offer paid plans too; you do not need one for this course.</p></section>`;
 };
 

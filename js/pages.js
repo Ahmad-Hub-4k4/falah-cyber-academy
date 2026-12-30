@@ -23,10 +23,10 @@ const V = {
       .map((k) => {
         const id = nextOf(k),
           o = id && open(id);
-        return `<a href="#${id ? slug(id) : 'progress'}" data-t="${k}" style="--k:var(${COL[k]})">${ic(k, 28)}<span>${{ d: 'Next lesson', l: 'Next lab', p: 'Next project', r: 'Next real problem' }[k]}</span><h3>${id ? esc(label(id)) : 'All finished'}</h3><small>${id ? (o ? `Week ${pid(id).n}, ${XP[k]} XP` : esc(why(id))) : 'Well done'}</small></a>`;
+        return `<a href="#${id ? slug(id) : 'progress'}" data-t="${k}" style="--k:var(${COL[k]})">${ic(k, 28)}<span>${{ d: 'Next lesson', l: 'Next lab', p: 'Next project', r: 'Next real problem' }[k]}</span><h3>${id ? esc(label(id)) : 'All finished'}</h3><small>${id ? (o ? `Unit ${pid(id).n}, ${XP[k]} XP` : esc(why(id))) : 'Well done'}</small></a>`;
       })
       .join('');
-    return `<div class="band"><div class="bg"><img src="img/bazaar.webp" alt=""></div><div class="hero"><div class="stack"><p class="hi">Assalam-o-Alaikum${f ? ', ' + esc(f) : ''}</p><h1>${nx ? esc(label(nx)) : 'You finished every lesson'}</h1>${nx ? `<p class="mut">Week ${n}, ${DL[pid(nx).i - 1]}. ${esc(w.t)}.</p><p style="font-size:17px;max-width:56ch">${md(w.d[pid(nx).i - 1][1])}</p>` : ''}<div class="row">${nx ? `<a class="btn go" href="#${slug(nx)}">Start this lesson</a>` : ''}<a class="btn" href="#practice">Play and practise</a></div>
+    return `<div class="band"><div class="bg"><img src="img/bazaar.webp" alt=""></div><div class="hero"><div class="stack"><p class="hi">Assalam-o-Alaikum${f ? ', ' + esc(f) : ''}</p><h1>${nx ? esc(label(nx)) : 'You finished every lesson'}</h1>${nx ? `<p class="mut">Unit ${n}, lesson ${pid(nx).i}. ${esc(w.t)}.</p><p style="font-size:17px;max-width:56ch">${md(w.d[pid(nx).i - 1][1])}</p>` : ''}<div class="row">${nx ? `<a class="btn go" href="#${slug(nx)}">Start this lesson</a>` : ''}<a class="btn" href="#practice">Play and practise</a></div>
  <div><div class="row" style="justify-content:space-between"><b>${RANK[i][1]}</b><span class="mut">${s.xp} XP${up ? `, ${up[0] - s.xp} to ${up[1]}` : ''}</span></div><div class="rank" style="margin-top:8px"><i style="width:${up ? ((s.xp - RANK[i][0]) / (up[0] - RANK[i][0])) * 100 : 100}%"></i></div></div>
 </div>${plan(n)}</div><div class="nums"><div><b>${s.done}</b><span>of ${TOTAL} done</span></div><div><b>${s.streak}</b><span>day streak</span></div><div><b>${s.games}</b><span>challenges won</span></div><div><b>${hrs(s.min)}</b><span>studied</span></div></div></div>
  ${me.name ? '' : `<section class="pan row" style="justify-content:space-between"><div><h2>First, tell the academy who you are</h2><p class="mut">Name, university, goal and laptop. It takes one minute and saves by itself.</p></div><a class="btn go" href="#profile">Fill in my profile</a></section>`}
@@ -48,20 +48,20 @@ const V = {
        }</section>`
      : ''
  }
- <section><h2>Week ${n}: ${esc(w.t)}</h2><p class="mut" style="margin:6px 0 10px">${esc(w.g)}</p><div class="path">${ALL.map((k) => step('w' + n + k)).join('')}</div></section>`;
+ <section><h2>Unit ${n}: ${esc(w.t)}</h2><p class="mut" style="margin:6px 0 10px">${esc(w.g)}</p><div class="path">${ALL.map((k) => step('w' + n + k)).join('')}</div></section>`;
   },
   roadmap() {
     const nx = nextOf('d'),
       cur = nx ? pid(nx).n : 0;
-    return `<h1>28 weeks, one app, one story</h1><p style="max-width:66ch;margin-top:12px;font-size:17px">You learn the basics, build a small app called SafeNotes, attack it, defend it, and then put a controlled AI helper on guard.</p><p style="margin-top:10px"><a href="#courses">See the eight courses by subject</a></p>${FX.finder}<div class="metro draw" style="max-width:860px;margin:20px auto 0">${FX.metro(1)}</div>
- <div class="two sec"><div class="pan"><h3>Four chains</h3><p class="mut" style="margin-top:6px">Lessons, labs, projects and real problems each unlock one by one. Finish lab 1 and lab 2 opens.</p></div><div class="pan"><h3>A boss at the end of each part</h3><p class="mut" style="margin-top:6px">Six decisions, three hearts. Finish the lessons of the part to meet it. Win it and finish the projects to enter the next part.</p></div><div class="pan"><h3>Learn, then prove</h3><p class="mut" style="margin-top:6px">Each lesson ends with one question. 23 weeks have full lessons with challenges. Weeks 14 to 18 work with free official labs.</p></div></div>
+    return `<h1>8+ weeks, one app, one story</h1><p style="max-width:66ch;margin-top:12px;font-size:17px">You learn the basics, build a small app called SafeNotes, attack it, defend it, and then put a controlled AI helper on guard.</p><p style="margin-top:10px"><a href="#courses">See the eight courses by subject</a></p>${FX.finder}<section class="pan" style="margin-top:20px"><h2>The 8+ week plan</h2><p class="mut" style="margin:6px 0 12px;max-width:70ch">28 short units. The fastest way takes 8 weeks: the lessons alone take about 2 hours a day, and with every lab, project and real problem it is about 4 hours a day. With less time it takes longer, and that is fine: nothing runs out.</p><ol class="w8">${PLAN.map(([a, b], i) => `<li class="${cur && planWeek(cur) == i + 1 ? 'now' : ''}"${cur && planWeek(cur) == i + 1 ? ' aria-current="step"' : ''}><b>Week ${i + 1}</b><a href="#unit-${a}">Units ${a} to ${b}</a><span>${WK.slice(a - 1, b).map((w) => esc(w.t)).join(', ')}</span></li>`).join('')}</ol></section><div class="metro draw" style="max-width:860px;margin:20px auto 0">${FX.metro(1)}</div>
+ <div class="two sec"><div class="pan"><h3>Four chains</h3><p class="mut" style="margin-top:6px">Lessons, labs, projects and real problems each unlock one by one. Finish lab 1 and lab 2 opens.</p></div><div class="pan"><h3>A boss at the end of each part</h3><p class="mut" style="margin-top:6px">Six decisions, three hearts. Finish the lessons of the part to meet it. Win it and finish the projects to enter the next part.</p></div><div class="pan"><h3>Learn, then prove</h3><p class="mut" style="margin-top:6px">Each lesson ends with one question. 23 units have full lessons with challenges. Units 14 to 18 work with free official labs.</p></div></div>
  ${PARTS.map((p, i) => {
    const b = i + 1,
      won = R('b' + b).s == 2;
    return `<section><h2>Part ${b}: ${esc(p.t)}</h2><p class="mut" style="margin-top:6px;max-width:70ch">${esc(p.i)}</p><div class="wk">${p.w
      .map((w) => {
        const s = full(w.n) ? 'done' : w.n == cur ? 'now' : open('w' + w.n + 'd1') ? 'open' : 'lock';
-       return `<a href="#week-${w.n}" data-s="${s}">${FX.artOf(w)}<span class="no">Week ${w.n}${{ done: ', finished', now: ', you are here', open: '', lock: ', locked' }[s]}</span><h3>${esc(w.t)}</h3><p>${esc(w.g)}</p>${seg(w.n)}</a>`;
+       return `<a href="#unit-${w.n}" data-s="${s}">${FX.artOf(w)}<span class="no">Unit ${w.n}${{ done: ', finished', now: ', you are here', open: '', lock: ', locked' }[s]}</span><h3>${esc(w.t)}</h3><p>${esc(w.g)}</p>${seg(w.n)}</a>`;
      })
      .join(
        '',
@@ -72,19 +72,19 @@ const V = {
     const w = wk(n),
       k = 'w' + n + 'k',
       left = DS.some((x) => !ok('w' + n + x));
-    return `<p class="mut"><a href="#roadmap">Roadmap</a> / Part ${w.part + 1}: ${esc(PARTS[w.part].t)}</p><h1 style="margin-top:8px">Week ${n}: ${esc(w.t)}</h1><p style="font-size:17px;margin:10px 0 16px">${esc(w.g)}</p>${seg(n)}<div class="path sec">${ALL.map((x) => step('w' + n + x)).join('')}</div>
- ${left && open('w' + n + 'd1') ? `<p class="row mut" style="margin-top:20px">Already know this week? ${R(k).s ? `<a class="btn" href="#week-${n}-check">Open the quick check</a> With 3 of 3 the open lessons are marked as skipped.` : `<button data-a="know" data-id="${k}">Prove it with the quick check</button>`}</p>` : ''}
- <div class="row sec" style="justify-content:space-between">${n > 1 ? `<a class="btn" href="#week-${n - 1}">Week ${n - 1}</a>` : '<span></span>'}${n < 28 ? `<a class="btn" href="#week-${n + 1}">Week ${n + 1}</a>` : ''}</div>`;
+    return `<p class="mut"><a href="#roadmap">Roadmap</a> / Part ${w.part + 1}: ${esc(PARTS[w.part].t)}</p><h1 style="margin-top:8px">Unit ${n}: ${esc(w.t)}</h1><p style="font-size:17px;margin:10px 0 16px">${esc(w.g)}</p>${seg(n)}<div class="path sec">${ALL.map((x) => step('w' + n + x)).join('')}</div>
+ ${left && open('w' + n + 'd1') ? `<p class="row mut" style="margin-top:20px">Already know this unit? ${R(k).s ? `<a class="btn" href="#unit-${n}-check">Open the quick check</a> With 3 of 3 the open lessons are marked as skipped.` : `<button data-a="know" data-id="${k}">Prove it with the quick check</button>`}</p>` : ''}
+ <div class="row sec" style="justify-content:space-between">${n > 1 ? `<a class="btn" href="#unit-${n - 1}">Unit ${n - 1}</a>` : '<span></span>'}${n < 28 ? `<a class="btn" href="#unit-${n + 1}">Unit ${n + 1}</a>` : ''}</div>`;
   },
   item(id) {
     const { n, k, i } = pid(id),
       y = why(id),
       w = wk(n),
-      head = `<p class="mut"><a href="#roadmap">Roadmap</a> / <a href="#week-${n}">Week ${n}: ${esc(w.t)}</a>${k == 'd' ? ' / ' + DL[i - 1] : ''}</p><h1 style="margin-top:8px">${esc(label(id))}</h1>`;
+      head = `<p class="mut"><a href="#roadmap">Roadmap</a> / <a href="#unit-${n}">Unit ${n}: ${esc(w.t)}</a>${k == 'd' ? ' / Lesson ' + i : ''}</p><h1 style="margin-top:8px">${esc(label(id))}</h1>`;
     if (y == ACC)
       return (
         head +
-        `<div class="pan stack" style="margin-top:22px;max-width:640px"><h2>Week 1 was the free tour. You are ready for more.</h2><p>${ACC}</p><div class="row"><a class="btn go" href="#sign-up">Create a free account</a><a class="btn" href="#sign-in">Sign in</a></div></div>`
+        `<div class="pan stack" style="margin-top:22px;max-width:640px"><h2>Unit 1 was the free tour. You are ready for more.</h2><p>${ACC}</p><div class="row"><a class="btn go" href="#sign-up">Create a free account</a><a class="btn" href="#sign-in">Sign in</a></div></div>`
       );
     if (y) {
       const q =
@@ -97,7 +97,7 @@ const V = {
             : nextOf(k);
       return (
         head +
-        `<div class="pan stack" style="margin-top:22px;max-width:640px"><p style="color:var(--mut)">${ic('lock', 34)}</p><h2>Still locked</h2><p>${esc(y)}</p><div class="row">${q ? `<a class="btn go" href="#${slug(q)}">Go to ${esc(label(q))}</a>` : `<a class="btn go" href="#roadmap">See the boss case</a>`}<a class="btn" href="#week-${n}">Back to week ${n}</a></div></div>`
+        `<div class="pan stack" style="margin-top:22px;max-width:640px"><p style="color:var(--mut)">${ic('lock', 34)}</p><h2>Still locked</h2><p>${esc(y)}</p><div class="row">${q ? `<a class="btn go" href="#${slug(q)}">Go to ${esc(label(q))}</a>` : `<a class="btn go" href="#roadmap">See the boss case</a>`}<a class="btn" href="#unit-${n}">Back to unit ${n}</a></div></div>`
       );
     }
     return head + `<div class="doc"><div class="les">${main(id)}</div><aside>${side(id)}</aside></div>`;
@@ -111,7 +111,7 @@ const V = {
     if (!o)
       return (
         head +
-        `<div class="pan stack sec" style="max-width:640px"><p class="mut">${ic('lock', 34)}</p><p>Finish all lessons of Part ${b} to open this case.</p><a class="btn" href="#week-${pw(b - 1).find((n) => DS.some((k) => !ok('w' + n + k)))}">Go to the next open week</a></div>`
+        `<div class="pan stack sec" style="max-width:640px"><p class="mut">${ic('lock', 34)}</p><p>Finish all lessons of Part ${b} to open this case.</p><a class="btn" href="#unit-${pw(b - 1).find((n) => DS.some((k) => !ok('w' + n + k)))}">Go to the next open unit</a></div>`
       );
     if (!g)
       return (
@@ -161,7 +161,7 @@ const V = {
     return V.list(
       'l',
       'Labs',
-      'One lab for each week, on free platforms or on your own machine. Finish a lab and the next one opens.',
+      'One lab for each unit, on free platforms or on your own machine. Finish a lab and the next one opens.',
       (w) => esc(bare(w.lab)),
     );
   },
@@ -169,7 +169,7 @@ const V = {
     return V.list(
       'p',
       'Projects',
-      '28 small projects, one after the other. Weeks 13, 21 and 28 are your portfolio.',
+      '28 small projects, one after the other. Projects 13, 21 and 28 are your portfolio.',
       (w, id) => esc(bare(w.p.b)) + (/^https:\/\//.test(R(id).gh || '') ? ' Link saved.' : ''),
     );
   },
@@ -264,7 +264,7 @@ const V = {
           if ((R(id)[f] || '').toLowerCase().includes(q) && R(id)[f]) L.push([id, t, R(id)[f]]);
       }),
     );
-    return `<h1>My notes</h1><label style="margin:16px 0">Search<input id="q" type="search" data-f="q" value="${esc(V.q)}"></label><div>${L.map(([id, t, x]) => `<div class="pan" style="margin-top:10px"><p class="mut"><a href="#${cid(id) ? cslug(id) : slug(id)}">${cid(id) ? 'Course ' + cid(id).n + ': ' + esc(clabel(id)) : `Week ${pid(id).n}: ${esc(label(id))}`}</a>, ${t.toLowerCase()}</p><p style="white-space:pre-wrap;margin-top:6px">${esc(x)}</p></div>`).join('') || `<p class="mut">${q ? 'No note matches this search.' : 'Notes you write in any task appear here.'}</p>`}</div>`;
+    return `<h1>My notes</h1><label style="margin:16px 0">Search<input id="q" type="search" data-f="q" value="${esc(V.q)}"></label><div>${L.map(([id, t, x]) => `<div class="pan" style="margin-top:10px"><p class="mut"><a href="#${cid(id) ? cslug(id) : slug(id)}">${cid(id) ? 'Course ' + cid(id).n + ': ' + esc(clabel(id)) : `Unit ${pid(id).n}: ${esc(label(id))}`}</a>, ${t.toLowerCase()}</p><p style="white-space:pre-wrap;margin-top:6px">${esc(x)}</p></div>`).join('') || `<p class="mut">${q ? 'No note matches this search.' : 'Notes you write in any task appear here.'}</p>`}</div>`;
   },
   profile() {
     const m = R('me'),
@@ -303,11 +303,11 @@ const NAV = [
 const visitor = () => !USER && !real(S.r);
 function route() {
   const h = location.hash.slice(1);
-  let m = /^week-(\d+)(?:-(\w+))?$/.exec(h);
+  let m = /^(?:unit|week)-(\d+)(?:-([\w-]+))?$/.exec(h); // old links began with week
   if (m && wk(+m[1])) {
     const n = +m[1],
       s = m[2],
-      i = DAY.findIndex((d) => d.toLowerCase() == s),
+      i = Math.max(DAY.findIndex((d) => d.toLowerCase() == s), +(/^lesson-([1-5])$/.exec(s)?.[1] || 0) - 1),
       k = { lab: 'l', project: 'p', problem: 'r', check: 'q' }[s] || (i >= 0 ? 'd' + (i + 1) : '');
     return k ? { p: 'item', a: 'w' + n + k, g: 'roadmap' } : { p: 'week', a: n, g: 'roadmap' };
   }

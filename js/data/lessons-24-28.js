@@ -1,4 +1,4 @@
-/* Full lessons of weeks 24 to 28. The fields are explained at the top of lessons.js. */
+/* Full lessons of units 24 to 28. The fields are explained at the top of lessons.js. */
 Object.assign(LES, {
   w24d1: {
     i: [
@@ -581,7 +581,7 @@ Object.assign(LES, {
       ],
     },
     e: 'A new helper in the office: hard-working, polite, and he believes every note that lies on his desk.',
-    m: 'If the page shows the model’s answer as HTML, a sentence can become a script. If the program runs its answer as SQL, a sentence can become a command. The rules from the weeks before still apply.',
+    m: 'If the page shows the model’s answer as HTML, a sentence can become a script. If the program runs its answer as SQL, a sentence can become a command. The rules from the units before still apply.',
     k: [
       'How do you treat the answer of a model in your page?',
       'Like text from a stranger',
@@ -875,7 +875,7 @@ Object.assign(LES, {
       y: 'Right. Borrowed, too strong or shared: afterwards nobody knows who did it.',
     },
     e: 'A messenger with his own badge. It says “messenger, floor 2, today”. He does not get the badge of the director, even if the letter is from the director.',
-    m: 'Agents are programs that log in, as in week 24. The same questions apply: who owns it, what may it do, when does it end, how do I switch it off?',
+    m: 'Agents are programs that log in, as in unit 24. The same questions apply: who owns it, what may it do, when does it end, how do I switch it off?',
     k: [
       'Why does an agent need its own account?',
       'You can see and stop what it did',
@@ -1174,7 +1174,7 @@ Object.assign(LES, {
         'git clone YOUR-REPOSITORY test-copy\ngitleaks git test-copy',
         'Nothing found, and it starts.',
       ],
-      ['Look back at week 1.', '', 'You did not know what a server is. Look where you stand now.'],
+      ['Look back at unit 1.', '', 'You did not know what a server is. Look where you stand now.'],
     ],
     w: ['Promising one hundred percent safety.', 'Leaving after the answer. Offer the next step.'],
     r: [

@@ -49,7 +49,7 @@ function formPage(k) {
  <p>${k == 'sign-up' ? 'Already have an account? <a href="#sign-in">Sign in</a>' : k == 'sign-in' ? 'New here? <a href="#sign-up">Create a free account</a><br><a href="#forgot">Forgot your password?</a>' : '<a href="#sign-in">Back to sign in</a>'}</p></div>`;
 }
 const doneBox = (h, p) =>
-  `<div class="gate"><h1>${h}</h1><p style="font-size:17px">${p}</p><div class="row"><a class="btn go" href="#sign-in">Sign in</a><a class="btn" href="#week-1-mon">First lesson</a></div></div>`;
+  `<div class="gate"><h1>${h}</h1><p style="font-size:17px">${p}</p><div class="row"><a class="btn go" href="#sign-in">Sign in</a><a class="btn" href="#unit-1-lesson-1">First lesson</a></div></div>`;
 
 document.addEventListener('submit', async (e) => {
   const f = e.target.closest('[data-form]');
